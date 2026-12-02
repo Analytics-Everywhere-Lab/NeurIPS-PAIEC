@@ -78,6 +78,7 @@ Run every command from `lab/` with the environment active. None of them calls an
 | Development ladder: v9 core; Opus as a third attempter | `python ../eval/h23_ens.py 5 20 primary luna,luna+haiku,luna+haiku+opus` | 113 s |
 | Within-pair AUC of each attempter's effort score | `python ../eval/attempt_auc.py luna,haiku,sonnet,opus,luna+haiku` | 2 s |
 | Library simulation (all regimes and budgets) | `python ../eval/h22_sim.py 5 20` | 48 s |
+| Sensitivity to runtime timeouts (Limitations; added for the camera-ready version) | `python ../eval/timeout_check.py 5 20` | 146 s |
 | More calibration benchmarks for budget 0 (negative result) | `python ../eval/h18.py pilot 5 20 h18primary` | 93 s |
 | Matcher recall and false matches (needs section 4 and `python lab/fetch_data.py full`) | `python h22_library.py selftest` | 6 s |
 
@@ -104,7 +105,7 @@ python tools/build_library.py            # all 13 benchmarks in data/public_resu
 python tools/build_library.py --export   # the same, and also writes the new index into submissions/v9_lib/publib_data/
 ```
 
-- A full run takes about 80 minutes. It keeps 2.4 GB of downloads in `data/downloads/` and transfers about 26 GB, most of it streamed and not stored. It needs `git`.
+- A full run takes about 80 minutes. It keeps 2.4 GB of downloads in `data/downloads/` and transfers about 26 GB, most of it streamed and not stored. It needs `git`. We tested git 2.55. The OSWorld step (`data/public_results/osworld/fetch.py`) uses partial-clone features of git and may fail with older versions.
 - Each folder in `data/public_results/` has a `fetch.py` that downloads that benchmark's sources at pinned revisions and then runs its `build.py`. `SOURCES.md` lists every source, its revision and the pass rule.
 - Four sources have no versions. For the two Google Drive folders we ship the file-id lists (`cybench/drive_manifest.csv`, `osworld/drive_ids.txt`, `osworld/drive_manifest.csv`). For the LiveCodeBench Pro leaderboard backend and the Terminal-Bench Harbor Hub API we ship snapshots (`livecodebench_pro/api_snapshot.json.gz`, 19 October 2026; `terminal_bench/hub_snapshot.tar.xz`, 21 October 2026).
 - LiveCodeBench Pro is gated on Hugging Face. Request access once at https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro (approval is automatic).
